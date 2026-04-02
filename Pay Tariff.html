@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Оплата тарифа | КиберКлуб</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0c0f1c 0%, #070a12 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .payment-container {
+            max-width: 560px;
+            width: 100%;
+            background: rgba(18, 26, 40, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 2.5rem;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e2a4a, #0f172f);
+            padding: 1.5rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #2d3a60;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(120deg, #C0F2FF, #A78BFA);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .header p {
+            color: #94a3d8;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        /* Блок выбора тарифа */
+        .tariff-selector {
+            background: #0a0f1c;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .option-group {
+            margin-bottom: 1.4rem;
+        }
+
+        .option-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.6rem;
+            font-weight: 500;
+            color: #cbd5f0;
+            font-size: 0.9rem;
+        }
+
+        .toggle-buttons {
+            display: flex;
+            gap: 0.8rem;
+            background: #050a14;
+            padding: 0.3rem;
+            border-radius: 3rem;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            text-align: center;
+            padding: 0.6rem 0;
+            border-radius: 2rem;
+            background: transparent;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #9ca3cf;
+        }
+
+        .toggle-btn.active {
+            background: #3b4bff;
+            color: white;
+            box-shadow: 0 2px 8px rgba(59, 75, 255, 0.4);
+        }
+
+        .hours-slider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .hours-slider input {
+            flex: 2;
+            min-width: 140px;
+            height: 6px;
+            border-radius: 10px;
+            background: #1e2a44;
+        }
+        .hours-value {
+            background: #0f172f;
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+            font-weight: 700;
+            color: #facc15;
+        }
+
+        /* Стоимость */
+        .price-block {
+            background: #0b1020;
+            border-radius: 1.5rem;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.8rem;
+            text-align: center;
+            border: 1px dashed #3b4bff;
+        }
+        .total-price {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: #facc15;
+        }
+        .total-price small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #94a3b8;
+        }
+        .price-detail {
+            font-size: 0.75rem;
+            color: #8e9bcb;
+            margin-top: 5px;
+        }
+
+        /* Форма оплаты */
+        .payment-form {
+            margin-top: 0.5rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+            color: #b9c7f0;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 1.2rem;
+            border: 1px solid #2d3e6e;
+            background: #0f1628;
+            color: white;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #facc15;
+            box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.2);
+        }
+        .row-2cols {
+            display: flex;
+            gap: 1rem;
+        }
+        .row-2cols .form-group {
+            flex: 1;
+        }
+
+        .pay-btn {
+            width: 100%;
+            background: linear-gradient(95deg, #3b4bff, #6366f1);
+            border: none;
+            padding: 1rem;
+            border-radius: 2rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .pay-btn:hover {
+            transform: scale(0.98);
+            background: linear-gradient(95deg, #4f5eff, #7c3aed);
+            box-shadow: 0 10px 20px -8px #3b4bff80;
+        }
+
+        .receipt {
+            background: #050a14;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            font-size: 0.7rem;
+            color: #8ba0d4;
+            text-align: center;
+            display: none;
+            border-left: 3px solid #4ade80;
+        }
+        .receipt.show {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .footer-note {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #5f6e97;
+        }
+        hr {
+            border-color: #2d374f;
+            margin: 1rem 0;
+        }
+        input[type="number"]::-webkit-inner-spin-button, 
+        input[type="number"]::-webkit-outer-spin-button {
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+<div class="payment-container">
+    <div class="header">
+        <h1>💳 ОПЛАТА ТАРИФА</h1>
+        <p>КиберКлуб — бронирование компьютера онлайн</p>
+    </div>
+    <div class="content">
+        <!-- Выбор тарифа -->
+        <div class="tariff-selector">
+            <div class="option-group">
+                <div class="option-label">
+                    <span>🖥️ Тип места</span>
+                    <span id="typePriceHint">100 ₽/час</span>
+                </div>
+                <div class="toggle-buttons" id="typeToggle">
+                    <button class="toggle-btn active" data-type="standard">Стандарт</button>
+                    <button class="toggle-btn" data-type="vip">VIP 🔥</button>
+                </div>
+            </div>
+            <div class="option-group">
+                <div class="option-label">
+                    <span>📅 День недели</span>
+                    <span id="dayPriceHint">будни</span>
+                </div>
+                <div class="toggle-buttons" id="dayToggle">
+                    <button class="toggle-btn active" data-day="weekday">Будни</button>
+                    <button class="toggle-btn" data-day="weekend">Выходные / праздники</button>
+                </div>
+            </div>
+            <div class="option-group">
+                <div class="option-label">
+                    <span>⏱️ Количество часов</span>
+                    <span>от 1 до 12</span>
+                </div>
+                <div class="hours-slider">
+                    <input type="range" id="hoursRange" min="1" max="12" value="2" step="1">
+                    <span class="hours-value" id="hoursValue">2 ч</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Динамическая стоимость -->
+        <div class="price-block">
+            <div class="total-price" id="totalAmount">0 ₽</div>
+            <div class="price-detail" id="priceDetail">Стандарт · будни · 2 часа</div>
+        </div>
+
+        <!-- Форма оплаты (демо) -->
+        <div class="payment-form">
+            <div class="form-group">
+                <label>💳 Номер карты (демо)</label>
+                <input type="text" id="cardNumber" placeholder="4242 4242 4242 4242" maxlength="19" value="4242 4242 4242 4242">
+            </div>
+            <div class="row-2cols">
+                <div class="form-group">
+                    <label>📅 Срок (MM/YY)</label>
+                    <input type="text" id="cardExpiry" placeholder="12/28" value="12/28">
+                </div>
+                <div class="form-group">
+                    <label>🔒 CVV</label>
+                    <input type="text" id="cardCvv" placeholder="123" maxlength="4" value="123">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>👤 Имя держателя</label>
+                <input type="text" id="cardHolder" placeholder="IVAN IVANOV" value="GUEST PLAYER">
+            </div>
+            <button class="pay-btn" id="payButton">💸 ОПЛАТИТЬ</button>
+        </div>
+
+        <!-- Чек об оплате -->
+        <div id="receipt" class="receipt">
+            ✅ <strong>Оплата прошла успешно!</strong><br>
+            <span id="receiptText">—</span>
+        </div>
+        <div class="footer-note">
+            🔐 Тестовый режим. Реальные деньги не списываются.<br>
+            После оплаты тариф активируется для бронирования.
+        </div>
+    </div>
+</div>
+
+<script>
+    // Тарифы: (руб/час)
+    const RATES = {
+        standard: { weekday: 100, weekend: 150 },
+        vip: { weekday: 200, weekend: 250 }
+    };
+
+    // Состояние
+    let currentType = 'standard';   // 'standard' или 'vip'
+    let currentDay = 'weekday';     // 'weekday' или 'weekend'
+    let currentHours = 2;
+
+    // DOM элементы
+    const totalAmountSpan = document.getElementById('totalAmount');
+    const priceDetailSpan = document.getElementById('priceDetail');
+    const hoursRange = document.getElementById('hoursRange');
+    const hoursValueSpan = document.getElementById('hoursValue');
+    const typePriceHint = document.getElementById('typePriceHint');
+    const dayPriceHint = document.getElementById('dayPriceHint');
+
+    // Функция расчета стоимости
+    function calculatePrice() {
+        const rate = RATES[currentType][currentDay];
+        return rate * currentHours;
+    }
+
+    // Обновить все UI: стоимость, подсказки
+    function updateUI() {
+        const price = calculatePrice();
+        totalAmountSpan.innerText = `${price} ₽`;
+        
+        const typeName = currentType === 'standard' ? 'Стандарт' : 'VIP';
+        const dayName = currentDay === 'weekday' ? 'будни' : 'выходные';
+        priceDetailSpan.innerText = `${typeName} · ${dayName} · ${currentHours} ${getHourWord(currentHours)}`;
+        
+        // подсказки цены за час
+        const ratePerHour = RATES[currentType][currentDay];
+        typePriceHint.innerText = `${ratePerHour} ₽/час`;
+        dayPriceHint.innerText = dayName === 'будни' ? 'будни' : 'вых/празд';
+        
+        // Обновляем текст ползунка
+        hoursValueSpan.innerText = `${currentHours} ${getHourWord(currentHours)}`;
+    }
+
+    function getHourWord(h) {
+        if (h % 10 === 1 && h % 100 !== 11) return 'час';
+        if ([2,3,4].includes(h % 10) && !(h % 100 >= 12 && h % 100 <= 14)) return 'часа';
+        return 'часов';
+    }
+
+    // Обработчики переключения типа места
+    function setType(type) {
+        currentType = type;
+        document.querySelectorAll('#typeToggle .toggle-btn').forEach(btn => {
+            if (btn.getAttribute('data-type') === type) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+        updateUI();
+    }
+
+    function setDay(day) {
+        currentDay = day;
+        document.querySelectorAll('#dayToggle .toggle-btn').forEach(btn => {
+            if (btn.getAttribute('data-day') === day) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+        updateUI();
+    }
+
+    function setHours(hours) {
+        currentHours = hours;
+        hoursRange.value = hours;
+        updateUI();
+    }
+
+    // Функция оплаты (имитация)
+    function processPayment() {
+        // Валидация формы (демо, только для вида)
+        const cardNum = document.getElementById('cardNumber').value.replace(/\s/g, '');
+        const expiry = document.getElementById('cardExpiry').value;
+        const cvv = document.getElementById('cardCvv').value;
+        const holder = document.getElementById('cardHolder').value.trim();
+
+        if (!cardNum || cardNum.length < 13) {
+            alert('❌ Введите корректный номер карты (демо: 4242424242424242)');
+            return false;
+        }
+        if (!expiry.match(/^\d{2}\/\d{2}$/)) {
+            alert('❌ Введите срок действия в формате ММ/ГГ');
+            return false;
+        }
+        if (!cvv || cvv.length < 3) {
+            alert('❌ Введите CVV код (3 цифры)');
+            return false;
+        }
+        if (!holder) {
+            alert('❌ Укажите имя держателя карты');
+            return false;
+        }
+
+        // Итоговая сумма
+        const total = calculatePrice();
+        const typeLabel = currentType === 'standard' ? 'Стандарт' : 'VIP';
+        const dayLabel = currentDay === 'weekday' ? 'будни' : 'выходные';
+        
+        // Генерируем чек
+        const receiptDiv = document.getElementById('receipt');
+        const receiptTextSpan = document.getElementById('receiptText');
+        const transactionId = 'TX' + Math.floor(Math.random() * 1000000000);
+        const dateTime = new Date().toLocaleString('ru-RU');
+        
+        receiptTextSpan.innerHTML = `
+            <strong>${typeLabel}</strong> · ${dayLabel} · ${currentHours} ${getHourWord(currentHours)}<br>
+            Сумма: <strong>${total} ₽</strong><br>
+            Транзакция: ${transactionId}<br>
+            Дата: ${dateTime}<br>
+            <span style="font-size:0.7rem;">✅ Тариф активирован для бронирования</span>
+        `;
+        receiptDiv.classList.add('show');
+        
+        // Прокрутить к чеку
+        receiptDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        
+        // Доп. уведомление (можно заменить на красивое)
+        setTimeout(() => {
+            // опционально можно очистить через 8 секунд, но оставим чек видимым
+        }, 100);
+        
+        return true;
+    }
+
+    // Обработчик кнопки оплаты с защитой от повторных кликов (короткая блокировка)
+    let paying = false;
+    function onPayClick() {
+        if (paying) return;
+        paying = true;
+        const success = processPayment();
+        if (!success) {
+            paying = false;
+            return;
+        }
+        // через 2 секунды снимаем блокировку (чтобы не спамить чеками)
+        setTimeout(() => {
+            paying = false;
+        }, 2000);
+    }
+
+    // Инициализация событий
+    function init() {
+        // Кнопки выбора типа
+        document.querySelectorAll('#typeToggle .toggle-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const type = btn.getAttribute('data-type');
+                if (type) setType(type);
+            });
+        });
+        document.querySelectorAll('#dayToggle .toggle-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const day = btn.getAttribute('data-day');
+                if (day) setDay(day);
+            });
+        });
+        hoursRange.addEventListener('input', (e) => {
+            let val = parseInt(e.target.value, 10);
+            if (isNaN(val)) val = 1;
+            setHours(val);
+        });
+        document.getElementById('payButton').addEventListener('click', onPayClick);
+        
+        // Форматирование номера карты (пробелы)
+        const cardInput = document.getElementById('cardNumber');
+        cardInput.addEventListener('input', function(e) {
+            let value = this.value.replace(/\D/g, '');
+            if (value.length > 16) value = value.slice(0,16);
+            let formatted = '';
+            for (let i = 0; i < value.length; i++) {
+                if (i > 0 && i % 4 === 0) formatted += ' ';
+                formatted += value[i];
+            }
+            this.value = formatted;
+        });
+        
+        // Ограничение по CVV
+        const cvvInput = document.getElementById('cardCvv');
+        cvvInput.addEventListener('input', function() {
+            this.value = this.value.replace(/\D/g, '').slice(0,4);
+        });
+        
+        // Установка начальных значений
+        setType('standard');
+        setDay('weekday');
+        setHours(2);
+        updateUI();
+    }
+    
+    init();
+</script>
+</body>
+</html>
